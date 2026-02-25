@@ -41,6 +41,6 @@ object Repository {
     }
 
     private fun Definition.mapDeinitionToList(): List<String> {
-        return this.definition.split(Regex("\\d. ")).map { it.trim() }.filter { it.isNotEmpty() }
+        return this.definition.split(Regex("\\d\\. ")).map { it.trim() }.filter { it.isNotEmpty() }
     }
 }
