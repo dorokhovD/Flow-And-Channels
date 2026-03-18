@@ -1,16 +1,10 @@
 package dictionary
 
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.asCoroutineDispatcher
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
-import java.lang.Exception
 import java.net.HttpURLConnection
 import java.net.URI
-import java.net.URL
-import java.util.concurrent.Executors
 
 object Repository {
 
@@ -26,14 +20,12 @@ object Repository {
             try {
                 val urlString = BASE_URL + word
                 val url = URI.create(urlString).toURL()
-                connection = (url.openConnection() as HttpURLConnection).apply {
+                connection = (url.openConnection() as HttpURLConnection).apply { 
                     addRequestProperty(HEADER_KEY, API_KEY)
+                    readTimeout = 5000
                 }
                 val response = connection.inputStream.bufferedReader().readText()
                 json.decodeFromString<Definition>(response).mapDeinitionToList()
-            } catch (e: Exception) {
-                //println(e)
-                listOf()
             } finally {
                 connection?.disconnect()
             }
